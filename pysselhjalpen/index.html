@@ -382,6 +382,17 @@ button.receipt-sale:disabled{cursor:default;opacity:.65}
 .sale-route{display:flex;justify-content:flex-end;margin-top:10px}
 .sale-reset{font:400 12px/1.4 var(--ui);color:var(--txt2);text-decoration:underline;text-underline-offset:3px;padding:6px 0;cursor:pointer}
 .sale-reset:hover{color:var(--cyan)}
+
+.rmsg{font-size:14px;line-height:1.5}
+.rmsg:not(:empty){box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--bg)}
+.rmsg.rbad{color:var(--yel);border-color:var(--yel);background:#0a0716;font-weight:700}
+dialog#gh-key-dialog,dialog#gh-forget-dialog{position:fixed;inset:0;margin:auto;height:fit-content}
+#gh-forget-dialog{box-sizing:border-box;width:calc(100% - 28px);max-width:440px;max-height:calc(100dvh - 28px);overflow:auto;background:var(--bg);color:var(--txt);border:2px solid var(--cyan);box-shadow:0 0 24px rgba(0,229,255,.35),0 0 2px var(--pink);padding:20px;font:400 16px/1.5 var(--ui)}
+#gh-forget-dialog::backdrop{background:rgba(0,0,0,.78)}
+#gh-forget-dialog h3{margin:0 0 12px;font-size:25px;color:var(--cyan)}
+#gh-forget-dialog p{margin:0 0 20px;overflow-wrap:break-word}
+#gh-forget-dialog .gh-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gh-forget-dialog .rbtn{min-height:46px;font-size:15px}
 @media print{body{background:#0a0716;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <script>
@@ -510,6 +521,14 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
 })();
 </script>
 
+<dialog id="gh-forget-dialog" role="alertdialog" aria-labelledby="gh-forget-title" aria-describedby="gh-forget-text">
+  <h3 id="gh-forget-title">Glöm nyckel</h3>
+  <p id="gh-forget-text">Om du glömmer nyckeln kommer inte hämtningarna fungera. Vill du verkligen glömma nyckeln?</p>
+  <div class="gh-dialog-actions">
+    <button type="button" class="rbtn" id="gh-forget-no" autofocus>Nej</button>
+    <button type="button" class="rbtn keybtn" id="gh-forget-yes">Ja</button>
+  </div>
+</dialog>
 <dialog id="gh-key-dialog" aria-labelledby="gh-key-title">
   <form id="gh-key-form">
     <h3 id="gh-key-title">GitHub-nyckel</h3>
@@ -547,7 +566,10 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
   };
   function saved(){try{return JSON.parse(store.get(stateName)||"null");}catch(e){return null;}}
   function save(s){store.set(stateName,JSON.stringify(s));}
-  function show(text, bad=false){msg.textContent=text;msg.classList.toggle("rbad",bad);}
+  function show(text, bad=false){
+    if(countdown){clearInterval(countdown);countdown=null;}
+    msg.textContent=text;msg.classList.toggle("rbad",bad);
+  }
   function label(a){return a==="refresh-ah"?"Auktionshuset":"Karaktärerna";}
   function fmt(ts){
     return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(new Date(ts))+" (Europe/Stockholm)";
@@ -559,17 +581,50 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
   function lock(v){busy=v;sync();}
   class ApiError extends Error{constructor(status,limit){super("HTTP "+status);this.status=status;this.limit=limit;}}
   async function gh(url, token, body){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
+    try{
+      return await ghRequest(url,token,body,controller.signal);
+    }finally{
+      clearTimeout(timer);
+    }
+  }
+  async function ghRequest(url, token, body, signal){
     const headers={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
     if(token)headers.Authorization="Bearer "+token;
-    const opt={method:"GET",headers,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"};
+    const opt={method:"GET",headers,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:signal};
     if(body){opt.method="POST";headers["Content-Type"]="application/json";opt.body=JSON.stringify(body);}
     const r=await fetch(url,opt);
-    if(!r.ok)throw new ApiError(r.status,r.status===429||(r.status===403&&r.headers.get("X-RateLimit-Remaining")==="0"));
+    if(!r.ok){
+      let detail="";
+      try{detail=(await r.json()).message||"";}catch(e){}
+      const limited=r.status===429||(r.status===403&&(r.headers.get("X-RateLimit-Remaining")==="0"||r.headers.has("Retry-After")||/rate limit|abuse/i.test(detail)));
+      throw new ApiError(r.status,limited);
+    }
     if(r.status===204)return {};
     const t=await r.text();
     return t?JSON.parse(t):{};
   }
   function actionOf(run){return (run.display_title||"").split(" ")[1];}
+  let countdown=null;
+  function showCooldown(action,wait){
+    if(countdown)clearInterval(countdown);
+    const until=Date.now()+wait;
+    const what=action==="refresh-ah"?"Auktionshuset":"Karaktärerna";
+    const update=()=>{
+      const seconds=Math.ceil((until-Date.now())/1000);
+      if(seconds<=0){
+        clearInterval(countdown);countdown=null;
+        show("Väntetiden är slut. Du kan hämta "+(action==="refresh-ah"?"auktionshuset":"karaktärerna")+" igen.");
+        return;
+      }
+      const current=countdown;
+      show("Väntetid – ingen ny hämtning startades. "+what+" hämtades nyligen. Vänta "+seconds+" sekunder till.",true);
+      countdown=current;
+    };
+    update();
+    countdown=setInterval(update,1000);
+  }
   function cooldown(runs,action){
     let remaining=0;
     for(const run of runs){
@@ -614,7 +669,34 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
   document.getElementById("gh-key-cancel").addEventListener("click",()=>closeKey(null));
   dialog.addEventListener("cancel",e=>{e.preventDefault();closeKey(null);});
 
+  const forgetDialog=document.getElementById("gh-forget-dialog");
+  const forgetNo=document.getElementById("gh-forget-no");
+  const forgetYes=document.getElementById("gh-forget-yes");
+  let backdropPressed=false;
+  function forgetOutside(e){
+    const rect=forgetDialog.getBoundingClientRect();
+    return e.target===forgetDialog&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom);
+  }
+  function cancelForget(){
+    if(forgetDialog.open)forgetDialog.close();
+    forget.focus();
+  }
   forget.addEventListener("click",()=>{
+    if(forgetDialog.open)return;
+    backdropPressed=false;
+    forgetDialog.showModal();
+    forgetNo.focus();
+  });
+  forgetNo.addEventListener("click",cancelForget);
+  forgetDialog.addEventListener("cancel",e=>{e.preventDefault();cancelForget();});
+  forgetDialog.addEventListener("pointerdown",e=>{backdropPressed=forgetOutside(e);});
+  forgetDialog.addEventListener("click",e=>{
+    if(backdropPressed&&forgetOutside(e))cancelForget();
+    backdropPressed=false;
+  });
+  forgetYes.addEventListener("click",()=>{
+    if(!forgetDialog.open)return;
+    forgetDialog.close();
     generation++;
     store.del(keyName);
     store.del("pysselhjalpen_access_key");
@@ -622,7 +704,11 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
     if(s&&!s.done)store.del(stateName);
     closeKey(null);
     lock(false);
-    show("Nyckeln är borttagen från den här webbläsaren. En redan startad uppdatering fortsätter.");
+    if(store.get(keyName)){
+      show("Fel – webbläsaren kunde inte ta bort nyckeln. Försök igen.",true);
+    }else{
+      show("Nyckeln är borttagen från den här webbläsaren. En redan startad uppdatering fortsätter.");
+    }
   });
 
   async function runs(token){
@@ -630,22 +716,39 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
     return d.workflow_runs||[];
   }
   function handleError(e){
+    let text;
     if(e instanceof ApiError){
       if(e.status===401){
         store.del(keyName);
-        show("GitHub godtog inte nyckeln. Den kan ha gått ut eller återkallats. Tryck igen för att ange en ny nyckel.",true);
+        text="GitHub godtog inte nyckeln (HTTP 401). Den kan ha gått ut eller återkallats. Tryck igen för att ange en ny nyckel.";
       }else if(e.limit){
-        show("GitHub har tillfälligt begränsat antalet förfrågningar. Vänta en stund och försök igen.",true);
+        text="GitHub har tillfälligt begränsat antalet förfrågningar (HTTP "+e.status+"). Vänta en stund och försök igen.";
       }else if(e.status===403){
-        show("GitHub nekade åtkomst. Kontrollera att nyckeln har Actions: Read and write för rätt repo.",true);
+        text="GitHub nekade åtkomst (HTTP 403). Kontrollera att nyckeln har Actions: Read and write för rätt repo.";
       }else if(e.status===404){
-        show("Uppdateringen är inte tillgänglig på GitHub. Arbetsflödet saknas eller så har nyckeln inte åtkomst till rätt repo.",true);
+        text="GitHub hittade inte arbetsflödet (HTTP 404). Kontrollera att nyckeln gäller repot midlife-critical-times.github.io och har Actions: Read and write.";
+      }else if(e.status===422){
+        text="GitHub godtog inte begäran (HTTP 422). Ladda om sidan och försök igen.";
       }else{
-        show("GitHub svarade med ett fel (HTTP "+e.status+").",true);
+        text="GitHub svarade med ett fel (HTTP "+e.status+"). Försök igen om en stund.";
       }
+    }else if(e&&e.friendly){
+      text=e.message;
+    }else if(e&&e.name==="AbortError"){
+      text="GitHub svarade inte i tid. Försök igen om en stund.";
+    }else if(e instanceof TypeError){
+      text="Nätverksfel – kunde inte kontakta GitHub. Kontrollera anslutningen och försök igen.";
     }else{
-      show(e&&e.friendly?e.message:"Nätverksfel. Kontrollera anslutningen och försök igen.",true);
+      text="Ett oväntat fel uppstod. Ladda om sidan och försök igen.";
     }
+    if(e&&e.phase==="before")text="Fel – ingen ny hämtning startades. "+text;
+    else if(e&&e.phase==="dispatch"){
+      if(!(e instanceof ApiError))text="Fel – kunde inte bekräfta om GitHub tog emot hämtningen. Vänta en stund innan du försöker igen. "+text;
+      else text="Fel – hämtningen kunde inte startas. "+text;
+    }else if(e&&e.phase==="monitor")text="Fel vid uppföljning av den skickade hämtningen. "+text;
+    else if(!/^Väntetid/.test(text))text="Fel – "+text;
+    show(text,true);
+    msg.scrollIntoView({block:"nearest",behavior:"smooth"});
   }
   function friendly(text){const e=new Error(text);e.friendly=true;return e;}
 
@@ -732,6 +835,7 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
     if(g!==generation)return;
     const s=saved();
     if(s&&!s.done)store.del(stateName);
+    e.phase="monitor";
     handleError(e);
     lock(false);
   }
@@ -757,25 +861,31 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
         lock(true);
       }
       show("Skickar begäran…");
-      const list=await runs(token);
+      let list;
+      try{list=await runs(token);}catch(e){e.phase="before";throw e;}
       if(g!==generation)return;
       if(list.some(r=>r.status!=="completed")){
-        throw friendly("En uppdatering pågår redan. Vänta tills den är klar.");
+        throw friendly("Väntetid – ingen ny hämtning startades. En annan uppdatering pågår redan. Vänta tills den är klar.");
       }
       const wait=cooldown(list,action);
       if(wait>0){
-        throw friendly("Väntetid – vänta "+Math.ceil(wait/1000)+" sekunder innan du hämtar samma uppgifter igen.");
+        lock(false);
+        showCooldown(action,wait);
+        msg.scrollIntoView({block:"nearest",behavior:"smooth"});
+        return;
       }
       const id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);
       const s={id,action,started:Date.now(),done:false};
-      const result=await gh(api+"/dispatches",token,{ref:"main",inputs:{action:action,request_id:id}});
+      let result;
+      try{result=await gh(api+"/dispatches",token,{ref:"main",inputs:{action:action,request_id:id}});}
+      catch(e){e.phase="dispatch";throw e;}
       dispatched=true;
       if(g!==generation)return;
       if(result&&result.workflow_run_id)s.runId=result.workflow_run_id;
       save(s);
       show("Skickat – väntar på att GitHub startar uppdateringen.");
       await sleep(2000);
-      await monitor(s,g);
+      try{await monitor(s,g);}catch(e){e.phase="monitor";throw e;}
     }catch(e){
       if(g!==generation)return;
       const s=saved();
