@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<title>Pysselhjälpen 3000 · WoW Forever · 30 december 2026</title>
+<style>
+:root{
+  --bg:#0a0716; --panel:rgba(255,255,255,.05); --line:#3a2f66;
+  --mut:#a39cc9; --txt:#ece9fb;
+  --cyan:#00e5ff; --pink:#ff2d9b; --yel:#ffe600; --grn:#00ff9c; --vio:#7a2cff;
+  --disp:Impact,"Anton","Oswald","Roboto Condensed","Arial Narrow",sans-serif-condensed,system-ui,sans-serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+  --txt2:#c9c3e6; --txt3:#f3efff; --deep:#05030e; --shade:#2a2250;
+  --zero:#8a82bd; --dim:#6e64a8; --silver:#c9d2e3; --orange:#ff8a3d;
+  --darkpanel:rgba(10,7,22,.6);
+  --grad:linear-gradient(160deg,var(--pink),var(--vio));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:400 16px/1.5 var(--ui);overflow-wrap:break-word;
+background-image:radial-gradient(circle at 90% 0,rgba(255,45,155,.35),transparent 40%),radial-gradient(circle at 0 40%,rgba(0,229,255,.16),transparent 45%);background-attachment:scroll}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 32px}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:.01em;line-height:1}
+.wrap :is(.hero>*,section>*,.tile,.strip>div,.rc>*,.dc>*){min-width:0}
+.nm,.n{overflow-wrap:anywhere}
+a.rl{color:var(--txt);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+a.rl:hover,a.rl:focus-visible{color:var(--cyan);text-decoration-color:var(--cyan)}
+.tape{background:repeating-linear-gradient(-45deg,var(--yel) 0 12px,var(--bg) 12px 24px);padding:6px 8px;text-align:center}
+.tape span{display:inline-block;background:var(--bg);color:var(--yel);font:700 12px/1.3 var(--ui);letter-spacing:.12em;padding:2px 8px;text-transform:uppercase}
+.hero{display:grid;gap:16px;padding-top:20px}
+.tag{font:600 12px/1.4 var(--mono);color:var(--cyan);letter-spacing:.08em}
+h1{font-size:clamp(52px,14vw,92px);text-transform:uppercase;margin-top:6px}
+h1 span{display:block}
+h1 .o{color:transparent;-webkit-text-stroke:2px var(--pink);text-shadow:6px 4px 0 rgba(255,45,155,.25)}
+h1 .y{color:var(--yel)}
+.when{margin-top:10px;color:var(--txt2);font-size:15px}
+.when b{background:var(--yel);color:var(--bg);padding:0 6px;margin-right:6px}
+.stamps{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 12px/1.5 var(--mono);color:var(--txt2)}
+.stamps span b{color:var(--cyan)}
+.actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rbtn{font:800 12px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--cyan);background:var(--darkpanel);color:var(--cyan);cursor:pointer}
+.rbtn:hover:not(:disabled){background:var(--cyan);color:var(--bg)}
+.rbtn:disabled{opacity:.45;border-color:var(--line);color:var(--mut);cursor:not-allowed}
+.rbtn.keybtn{border-color:var(--yel);color:var(--yel)}
+.rmsg{font:600 12px/1.4 var(--mono);color:var(--grn)}
+.guild{background:var(--grad);padding:16px;text-align:center;clip-path:polygon(6% 0,100% 0,100% 90%,94% 100%,0 100%,0 10%)}
+.guild .l{font-weight:700;letter-spacing:.14em;font-size:13px}
+.guild .n{font-family:var(--disp);font-size:72px;line-height:1}
+.guild .s{font-weight:700;letter-spacing:.12em;font-size:13px}
+.chip{display:inline-block;font:700 13px/1.3 var(--ui);letter-spacing:.04em;padding:3px 8px;margin-top:8px;background:var(--grn);color:var(--bg)}
+.ctab-in{position:absolute;opacity:0;pointer-events:none}
+.ctabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.ctab-lbl{cursor:pointer;font:800 14px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);background:var(--panel);color:var(--txt2)}
+.ctab-lbl small{font:600 11px/1 var(--mono);opacity:.85;margin-left:6px}
+.cpanel{display:none}
+#char-tab-0:checked ~ .ctabs label[for="char-tab-0"]{background:var(--cyan);color:var(--bg);border-color:var(--cyan)}
+#char-tab-0:checked ~ .cpanels .cpanel[data-panel="0"]{display:block}
+.strip{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}
+.strip div{background:var(--bg);padding:10px 12px}
+.strip b{display:block;font-family:var(--disp);font-size:30px;color:var(--cyan);line-height:1.05}
+.strip .hot b{color:var(--grn)}
+.strip span{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--txt2);text-transform:uppercase}
+.strip small{font-size:16px;color:var(--dim)}
+.toc{margin-top:22px;border:1px solid var(--line);background:var(--darkpanel);padding:14px 16px 12px}
+.toc .th{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+.toc .th h2{font-size:clamp(28px,6vw,40px)}
+.toc .th .ts{margin-left:auto;font-size:13px;color:var(--mut);font-style:italic}
+.toclist{display:grid;gap:0}
+.ti{display:grid;grid-template-columns:120px 230px 1fr;gap:12px;align-items:baseline;padding:7px 8px;border-bottom:1px dashed var(--shade);color:inherit;text-decoration:none}
+.ti:last-child{border-bottom:0}
+.ti .tk{font:600 12px/1.4 var(--mono);color:var(--cyan);letter-spacing:.05em}
+.ti .tn{font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+.ti .td{font-size:15px;color:var(--txt2)}
+.toc a.ti:hover .tn{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+section{margin-top:36px;scroll-margin-top:12px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+h2{font-size:clamp(34px,9vw,52px);text-transform:uppercase}
+h2 em{font-style:normal;color:var(--yel)}
+.sh .k,.toc .th .k{font:600 12px/1.4 var(--mono);color:var(--cyan);letter-spacing:.06em}
+.sh .k{width:100%}
+.src{font-size:16px;color:var(--txt2);margin-bottom:8px}
+.subh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:8px 14px;background:linear-gradient(90deg,rgba(122,44,255,.55),rgba(255,45,155,.18) 60%,transparent);border-left:6px solid var(--pink);margin:24px 0 10px}
+.subh.alt{background:linear-gradient(90deg,rgba(255,45,155,.55),rgba(122,44,255,.18) 60%,transparent);border-left-color:var(--yel)}
+.subh h3{font-family:var(--disp);font-weight:400;font-size:32px;letter-spacing:.02em;color:#fff}
+.subh .bc{font:600 13px/1.4 var(--mono);color:var(--cyan);letter-spacing:.06em}
+.dgrid{display:grid;grid-template-columns:1fr;gap:10px;align-items:stretch}
+.dc{border:1px solid var(--line);background:var(--panel);border-top:4px solid var(--cyan);padding:10px 12px 12px;display:flex;flex-direction:column;min-height:170px}
+.dc.alt{border-top-color:var(--pink)}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.dn{font-weight:800;font-size:17px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em;flex:1 1 auto}
+.dl{font:600 12.5px/1.3 var(--mono);color:var(--cyan)}
+.dm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dm b{display:block;font-family:var(--disp);font-size:34px;line-height:1;color:var(--cyan)}
+.dm b.up{color:var(--grn)} .dm b.z{color:var(--zero)}
+.dm span{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:3px}
+.bar{height:8px;background:var(--shade);margin-top:10px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.cup{margin-top:auto;padding-top:10px;font-size:14px;color:var(--txt3)}
+.cup b{color:var(--yel)}
+.crow{margin:10px 0 14px;padding:10px 12px;border-left:4px solid var(--yel);background:rgba(255,230,0,.08)}
+.crow .cl{font:800 11.5px/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--yel)}
+.crow .cw{font-family:var(--disp);font-size:24px;line-height:1.15;margin-top:4px;color:#fff}
+.badge{display:inline-block;vertical-align:middle;white-space:nowrap;font:800 10.5px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;background:var(--yel);color:var(--bg);padding:2px 6px}
+.stale-badge{background:var(--pink);color:#fff}
+.status{display:inline-block;font:800 11.5px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;background:var(--shade);color:var(--mut);white-space:nowrap}
+.status.on{background:var(--cyan);color:var(--bg)}
+.clr{display:inline-block;font:800 10.5px/1.1 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;margin-right:2px}
+.c-ora{background:var(--orange);color:var(--bg)} .c-yel{background:var(--yel);color:var(--bg)} .c-grn{background:var(--grn);color:var(--bg)} .c-gry{background:var(--shade);color:var(--mut)}
+.d{display:inline-block;font-weight:800;font-size:13px;padding:1px 5px;font-style:normal}
+.d.up{background:rgba(0,255,156,.15);color:var(--grn)}
+.sub{font-size:13px;color:var(--mut);line-height:1.4;margin-top:2px}
+sup.mk{font-size:11px;color:var(--yel);margin-left:2px;font-weight:800}
+table.dt{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:4px}
+.dt th{font:800 11.5px/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);text-align:right;padding:4px 10px}
+.dt th.l{text-align:left}
+.dt td{background:var(--panel);padding:8px 10px;vertical-align:middle}
+.dt td.pn{font-family:var(--disp);font-size:24px;color:var(--dim);text-align:center;width:48px;border-left:5px solid var(--vio);padding-left:6px}
+.dt tr.p1 td.pn{color:var(--yel);border-left-color:var(--yel)}
+.dt tr.p2 td.pn{color:var(--silver);border-left-color:var(--silver)}
+.dt tr.p3 td.pn{color:var(--orange);border-left-color:var(--orange)}
+.dt tr.p1 td{background:linear-gradient(90deg,rgba(255,230,0,.14),var(--panel) 60%)}
+.dt td.cn{min-width:160px}
+.dt .nm{font-weight:800;font-size:16px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:normal;word-break:normal}
+.dt td.num{text-align:right;font-family:var(--disp);font-size:22px;white-space:nowrap}
+.dt td.num.up{color:var(--grn)}
+.dt td.kdc{color:var(--yel)}
+.dt td.rkc{text-align:right;white-space:nowrap}
+.dt tr.zero td{opacity:.55;background:rgba(255,255,255,.025)}
+details.fk{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.fk summary,details.om summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px}
+details.fk summary{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--cyan)}
+details.fk summary::-webkit-details-marker,details.om summary::-webkit-details-marker{display:none}
+details.fk summary::before,details.om summary::before{content:"▸";font-size:14px;transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+details.fk summary::after{content:"visa";font-weight:600;letter-spacing:.04em;color:var(--mut);text-transform:none}
+details.fk[open] summary::after{content:"dölj"}
+details.om{margin-top:28px;border:1px solid var(--line);background:var(--darkpanel);padding:0 12px}
+details.om summary{font:800 12px/1.3 var(--ui);letter-spacing:.12em;color:var(--yel);text-transform:uppercase}
+details.om summary::before{color:var(--yel)}
+details.om summary .omh{margin-left:auto;font-weight:600;letter-spacing:.04em;color:var(--mut);text-transform:none}
+details.om .omo{display:none}
+details.om[open] .omc{display:none}
+details.om[open] .omo{display:inline}
+details.om[open] summary{border-bottom:1px dashed var(--line)}
+details.om .omb{padding:10px 0 12px}
+details.om p{font-size:13px;line-height:1.5;color:var(--mut)}
+details.om p+p{margin-top:6px}
+details.om b{color:var(--txt2)}
+footer{margin-top:36px;border-top:2px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--mut)}
+footer p+p{margin-top:6px}
+footer b{color:var(--yel)}
+@media (min-width:600px){.wrap{padding:0 24px 40px}.strip{grid-template-columns:repeat(4,1fr)}.dgrid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.hero{grid-template-columns:1fr 280px;align-items:end}.dgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:599px){.ti{grid-template-columns:1fr;gap:1px;padding:8px}.toc .th .ts{margin-left:0;flex-basis:100%}.subh h3{font-size:26px}}
+@media (max-width:680px){
+  .dtwrap{overflow-x:visible}
+  table.dt{display:block;width:100%;min-width:0;border-spacing:0;margin-top:8px}
+  .dt thead{display:none}
+  .dt tbody{display:block;counter-reset:dtrow}
+  .dt tbody tr{counter-increment:dtrow;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+    grid-template-areas:"pn pn cn cn cn cn cn cn rk rk rk rk" "a a a a b b b b c c c c";
+    align-items:center;margin:0 0 8px;padding:9px 10px 8px 0;background:var(--panel);border-left:5px solid var(--vio)}
+  .dt tbody tr.p1{border-left-color:var(--yel);background:linear-gradient(120deg,rgba(255,230,0,.14),var(--panel) 65%)}
+  .dt tbody tr.p2{border-left-color:var(--silver)}
+  .dt tbody tr.p3{border-left-color:var(--orange)}
+  .dt tbody td{background:transparent!important;padding:0;width:auto!important;min-width:0!important;max-width:none}
+  .dt tbody td.pn{grid-area:pn;align-self:start;border-left:0;padding:0 6px;font-size:0;text-align:center}
+  .dt tbody td.pn::before{content:"#" counter(dtrow);font-family:var(--disp);font-size:22px;line-height:1.15}
+  .dt tbody td.cn{grid-area:cn;align-self:start;padding-right:6px}
+  .dt tbody td.rkc{grid-area:rk;align-self:start;text-align:right;padding-top:2px}
+  .dt tbody td.num{text-align:left;font-size:19px;line-height:1.15;margin-top:7px;padding:6px 4px 0 8px;border-top:1px dashed var(--line);white-space:normal}
+  .dt tbody td.num::before{content:attr(data-label);display:block;font:800 10px/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+  .dt tbody td.num:nth-child(4){grid-area:a}
+  .dt tbody td.num:nth-child(5){grid-area:b;border-left:1px solid var(--line)}
+  .dt tbody td.num:nth-child(6){grid-area:c;border-left:1px solid var(--line)}
+}
+@media print{body{background:#0a0716;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="tape"><span>PYSSELHJÄLPEN 3000 · WOW FOREVER · EU NORMAL HORDE · AUKTIONSHUS #114 · 30 december 2026</span></div>
+<div class="wrap">
+<header class="hero">
+  <div>
+    <div class="tag">// CRAFTING-PLANERARE · MIDLIFE CRITICAL · WOW FOREVER</div>
+    <h1><span>Pyssel</span><span class="o">hjälpen</span><span class="y">3000</span></h1>
+    <div class="when"><b>15:56</b>Europe/Stockholm · Onsdag 30 december 2026</div>
+    <div class="stamps">
+      <span><b>Auktionshuset hämtat:</b> 30 dec kl. 15:15 <span id="ah-stale-flag" class=""></span></span>
+      <span><b>Karaktär hämtad:</b> 30 dec kl. 01:37</span>
+    </div>
+    <div class="actions">
+      <button type="button" class="rbtn" id="btn-refresh-ah" disabled title="kommer snart">Hämta auktionshuset nu</button>
+      <button type="button" class="rbtn" id="btn-refresh-chars" disabled title="kommer snart">Hämta karaktärer nu</button>
+      
+      <span class="rmsg" id="refresh-msg"></span>
+    </div>
+  </div>
+  <div class="guild">
+    <div class="l">CHEESE DOODLE</div>
+    <div class="n">207</div>
+    <div class="s">LEATHERWORKING → 300</div>
+    <span class="chip">Netto 41g 52s 53c</span>
+  </div>
+</header>
+
+<input class="ctab-in" type="radio" name="chartab" id="char-tab-0" checked>
+<div class="ctabs" role="tablist" aria-label="Karaktärer"><label class="ctab-lbl" for="char-tab-0">Cheese Doodle <small>Lvl 41</small></label></div>
+<div class="cpanels"><div class="cpanel" data-panel="0">
+<div class="strip"><div><b>207<small>/300</small></b><span>Leatherworking</span></div><div class="hot"><b>41g 52s 53c</b><span>netto till 300</span></div><div><b>165</b><span>beräknade hantverk</span></div><div class="hot"><b>+48s 13c</b><span>bästa affär (Murloc Scale Bracers)</span></div></div>
+<nav class="toc" aria-label="I den här rapporten">
+  <div class="th"><span class="k">// INNEHÅLL</span><h2>I den här <em>planen</em></h2>
+    <span class="ts">Allt du behöver innan du loggar in.</span></div>
+  <div class="toclist" role="list">
+    <a class="ti" href="#del1-cheese-doodle" role="listitem"><span class="tk">// DEL 1</span><span class="tn">Läget</span><span class="td">Alla yrken, tak och tidsstämplar för Cheese Doodle.</span></a>
+    <a class="ti" href="#del2-cheese-doodle" role="listitem"><span class="tk">// DEL 2</span><span class="tn">Leatherworking-rutten</span><span class="td">Billigaste stegen till 300 och när du ska träna Artisan.</span></a>
+    <a class="ti" href="#del3-cheese-doodle" role="listitem"><span class="tk">// DEL 3</span><span class="tn">Inköpslista</span><span class="td">Exakta antal, styckpris och om du köper på AH eller hos vendor.</span></a>
+    <a class="ti" href="#del4-cheese-doodle" role="listitem"><span class="tk">// DEL 4</span><span class="tn">Bästa affärer</span><span class="td">Kända recept som går med vinst på AH efter 5 % avgift.</span></a>
+    <a class="ti" href="#del5-cheese-doodle" role="listitem"><span class="tk">// DEL 5</span><span class="tn">Cooking &amp; First Aid</span><span class="td">Nästa bok, tränare och billigaste vägen vidare.</span></a>
+  </div>
+</nav>
+
+<section id="del1-cheese-doodle">
+  <div class="sh"><div class="k">// DEL 1</div><h2>Aktuellt <em>läge</em></h2></div>
+  <p class="src">Cheese Doodle · Level 41 Orc Shaman · Midlife Critical · EU Normal Horde · Auktionshus #114 (190 905 auktioner + 128 970 råvaror) <span class="status on">FÄRSK</span></p>
+  <div class="dgrid"><article class="dc"><div class="dh"><div class="dn">Leatherworking</div><div class="dl">Mål 300</div></div><div class="dm"><div><b>207<small style="font-size:20px;color:var(--dim)">/225</small></b><span>nuvarande skill</span></div><div><b class="up">93</b><span>kända recept</span></div></div><div class="bar"><i style="width:92%"></i></div><div class="cup"><span class="badge">NÄRA TAKET</span> · Planerad netto: <b>41g 52s 53c</b></div></article><article class="dc"><div class="dh"><div class="dn">Cooking</div><div class="dl">Mål 225</div></div><div class="dm"><div><b>150<small style="font-size:20px;color:var(--dim)">/150</small></b><span>nuvarande skill</span></div><div><b class="up">20</b><span>kända recept</span></div></div><div class="bar"><i style="width:100%"></i></div><div class="cup"><span class="badge">TAK NÅTT</span> · Planerad netto: <b>1g 9s 80c</b></div></article><article class="dc"><div class="dh"><div class="dn">First Aid</div><div class="dl">Mål 225</div></div><div class="dm"><div><b>142<small style="font-size:20px;color:var(--dim)">/150</small></b><span>nuvarande skill</span></div><div><b class="up">11</b><span>kända recept</span></div></div><div class="bar"><i style="width:95%"></i></div><div class="cup"><span class="badge">NÄRA TAKET</span> · Planerad netto: <b>2g 19s 86c</b></div></article><article class="dc alt"><div class="dh"><div class="dn">Skinning</div><div class="dl">Insamling</div></div><div class="dm"><div><b>252<small style="font-size:20px;color:var(--dim)">/300</small></b><span>nuvarande skill</span></div><div><b class="z">—</b><span>statusyrke</span></div></div><div class="bar"><i style="width:84%"></i></div><div class="cup">Visas som status · inga crafting-rutter</div></article><article class="dc alt"><div class="dh"><div class="dn">Fishing</div><div class="dl">Insamling</div></div><div class="dm"><div><b>4<small style="font-size:20px;color:var(--dim)">/75</small></b><span>nuvarande skill</span></div><div><b class="z">—</b><span>statusyrke</span></div></div><div class="bar"><i style="width:5%"></i></div><div class="cup">Visas som status · inga crafting-rutter</div></article></div>
+</section>
+
+<section id="del2-cheese-doodle">
+  <div class="sh"><div class="k">// DEL 2</div><h2>Leatherworking-<em>rutten</em></h2></div>
+  <p class="src">Billigaste vägen från <b>207</b> till <b>300</b>. Materialkostnad 412g 26s 37c minus beräknad återvinning 378g 35s 15c plus träning/mönster 7g 61s 31c = <b>41g 52s 53c netto</b>.</p>
+  <div class="crow"><div class="cl">RANG-UPPGRADERING VID 225 → 300 · ARTISAN · Level OK</div><div class="cw">Hahrana Ironhide i Camp Mojache, Feralas (74.4, 43.0) — 5 guld</div><div class="sub">Kräver skill 200 och level 35 · Kostnad 5g 0s · <a class="rl" href="https://www.wowhead.com/forever/profession-leveling-guides/leatherworking" target="_blank" rel="noopener">Wowhead Forever ↗</a></div></div>
+  <div class="subh"><h3>Steg för steg</h3><span class="bc">207 → 300 · 165 hantverk · Sälj på AH eller vendor</span></div>
+  <div class="dtwrap"><table class="dt"><thead><tr><th scope="col">#</th><th scope="col" class="l">Recept &amp; intervall</th><th scope="col">Status</th><th scope="col">Antal</th><th scope="col">Nettokostnad</th><th scope="col">Sälj</th></tr></thead><tbody><tr class="p1"><td class="pn">01</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=10518" target="_blank" rel="noopener">Turtle Scale Bracers</a><sup class="mk" title="Wago-reserv, se Om siffrorna">*</sup></div><div class="sub"><b>207→221</b> · <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 205 / grön 215 / grå 225</div><div class="sub">232× Thick Leather, 348× Turtle Scale, 29× Heavy Silken Thread</div><div class="sub">Känt recept</div></td><td class="rkc"><span class="status on">Känd</span></td><td class="num" data-label="Antal">29×</td><td class="num up" data-label="Netto">−3g 21s 32c</td><td class="num kdc" data-label="Sälj">AH (35g 95s 42c)</td></tr><tr class="p2"><td class="pn">02</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=10548/nightscape-pants" target="_blank" rel="noopener">Nightscape Pants</a></div><div class="sub"><b>221→225</b> · <span class="clr c-ora">Orange</span> · gul 225 / grön 235 / grå 245</div><div class="sub">56× Thick Leather, 16× Silken Thread</div><div class="sub">Hahrana Ironhide (Camp Mojache, Feralas) · inlärning 40s</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">4×</td><td class="num " data-label="Netto">9s 4c</td><td class="num kdc" data-label="Sälj">AH (3g 80s)</td></tr><tr class="p3"><td class="pn">03</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=19047/cured-rugged-hide" target="_blank" rel="noopener">Cured Rugged Hide</a></div><div class="sub"><b>225→233</b> · <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 225 / grön 230 / grå 235</div><div class="sub">15× Rugged Hide, 15× Refined Deeprock Salt</div><div class="sub">Hahrana Ironhide (Camp Mojache, Feralas) · inlärning 50s</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">15×</td><td class="num up" data-label="Netto">−3g 46s 30c</td><td class="num kdc" data-label="Sälj">AH (180g 96s 30c)</td></tr><tr class=""><td class="pn">04</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=10548/nightscape-pants" target="_blank" rel="noopener">Nightscape Pants</a></div><div class="sub"><b>233→241</b> · <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 225 / grön 235 / grå 245</div><div class="sub">294× Thick Leather, 84× Silken Thread</div><div class="sub">Hahrana Ironhide (Camp Mojache, Feralas)</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">21×</td><td class="num up" data-label="Netto">−1g 62s 54c</td><td class="num kdc" data-label="Sälj">AH (19g 95s)</td></tr><tr class=""><td class="pn">05</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=10558/nightscape-boots" target="_blank" rel="noopener">Nightscape Boots</a></div><div class="sub"><b>241→246</b> · <span class="clr c-grn">Grön</span> · gul 230 / grön 240 / grå 250</div><div class="sub">240× Thick Leather, 30× Heavy Silken Thread</div><div class="sub">Hahrana Ironhide (Camp Mojache, Feralas) · inlärning 45s</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">15×</td><td class="num " data-label="Netto">2g 54s 25c</td><td class="num kdc" data-label="Sälj">AH (14g 67s 75c)</td></tr><tr class=""><td class="pn">06</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=19049/wicked-leather-gauntlets" target="_blank" rel="noopener">Wicked Leather Gauntlets</a></div><div class="sub"><b>246→255</b> · <span class="clr c-ora">Orange</span> · gul 255 / grön 265 / grå 275</div><div class="sub">72× Rugged Leather, 9× Black Dye, 9× Rune Thread</div><div class="sub">Pattern: Wicked Leather Gauntlets — Werg Thickblade (Tirisfal Glades, begränsat lager) eller AH · inlärning 1g 26s 31c</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">9×</td><td class="num " data-label="Netto">5g 20s 33c</td><td class="num kdc" data-label="Sälj">AH (9g 31s 14c)</td></tr><tr class=""><td class="pn">07</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=19048/heavy-scorpid-bracers" target="_blank" rel="noopener">Heavy Scorpid Bracers</a></div><div class="sub"><b>255→257</b> · <span class="clr c-yel">Gul</span> · gul 250 / grön 260 / grå 270</div><div class="sub">12× Rugged Leather, 12× Heavy Scorpid Scale, 3× Rune Thread</div><div class="sub">Pattern: Heavy Scorpid Bracers — Zannok Hidepiercer (Silithus) eller AH</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">3×</td><td class="num " data-label="Netto">66s 36c</td><td class="num kdc" data-label="Sälj">AH (3g 21s 93c)</td></tr><tr class=""><td class="pn">08</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=19071/wicked-leather-headband" target="_blank" rel="noopener">Wicked Leather Headband</a></div><div class="sub"><b>257→291</b> · <span class="clr c-ora">Orange</span> <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 275 / grön 285 / grå 295</div><div class="sub">588× Rugged Leather, 49× Black Dye, 49× Rune Thread</div><div class="sub">Pattern: Wicked Leather Headband — vendor / AH (kontrollera lager)</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">49×</td><td class="num " data-label="Netto">16g 6s 71c</td><td class="num kdc" data-label="Sälj">AH (79g 13s 1c)</td></tr><tr class=""><td class="pn">09</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=19082/runic-leather-headband" target="_blank" rel="noopener">Runic Leather Headband</a></div><div class="sub"><b>291→300</b> · <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 285 / grön 295 / grå 305</div><div class="sub">280× Rugged Leather, 200× Runecloth, 20× Rune Thread</div><div class="sub">Pattern: Runic Leather Headband — Qia (Winterspring, begränsat lager) eller AH</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">20×</td><td class="num " data-label="Netto">20g 26s</td><td class="num kdc" data-label="Sälj">AH (31g 34s 60c)</td></tr></tbody></table></div>
+</section>
+
+<section id="del3-cheese-doodle">
+  <div class="sh"><div class="k">// DEL 3</div><h2>Inköps<em>lista</em></h2></div>
+  <p class="src">Samlad inköpslista för Leatherworking (207 → 300). Tråd, färg och kryddor prissätts från vendor om Wowhead Forever bekräftar vendorförsäljning.</p>
+  <div class="dtwrap"><table class="dt"><thead><tr><th scope="col">#</th><th scope="col" class="l">Material</th><th scope="col">Köp på</th><th scope="col">Antal</th><th scope="col">Styckpris</th><th scope="col">Summa</th></tr></thead><tbody><tr class="p1"><td class="pn">01</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=15409" target="_blank" rel="noopener">Refined Deeprock Salt</a></div><div class="sub">Item #15409</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">15</td><td class="num" data-label="Styckpris">11g 75s</td><td class="num kdc" data-label="Summa">176g 25s</td></tr><tr class="p2"><td class="pn">02</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=8170" target="_blank" rel="noopener">Rugged Leather</a></div><div class="sub">Item #8170</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">952</td><td class="num" data-label="Styckpris">11s 76c</td><td class="num kdc" data-label="Summa">111g 95s 52c</td></tr><tr class="p3"><td class="pn">03</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=4304" target="_blank" rel="noopener">Thick Leather</a></div><div class="sub">Item #4304</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">822</td><td class="num" data-label="Styckpris">4s 95c</td><td class="num kdc" data-label="Summa">40g 68s 90c</td></tr><tr class=""><td class="pn">04</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=14341" target="_blank" rel="noopener">Rune Thread</a></div><div class="sub">Item #14341</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">81</td><td class="num" data-label="Styckpris">43s 39c</td><td class="num kdc" data-label="Summa">35g 14s 59c</td></tr><tr class=""><td class="pn">05</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=8167" target="_blank" rel="noopener">Turtle Scale</a></div><div class="sub">Item #8167</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">348</td><td class="num" data-label="Styckpris">4s 75c</td><td class="num kdc" data-label="Summa">16g 53s</td></tr><tr class=""><td class="pn">06</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=14047" target="_blank" rel="noopener">Runecloth</a></div><div class="sub">Item #14047</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">200</td><td class="num" data-label="Styckpris">5s</td><td class="num kdc" data-label="Summa">10g 0s</td></tr><tr class=""><td class="pn">07</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=8343" target="_blank" rel="noopener">Heavy Silken Thread</a></div><div class="sub">Item #8343</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">59</td><td class="num" data-label="Styckpris">16s 30c</td><td class="num kdc" data-label="Summa">9g 61s 70c</td></tr><tr class=""><td class="pn">08</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=2325" target="_blank" rel="noopener">Black Dye</a></div><div class="sub">Item #2325</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">58</td><td class="num" data-label="Styckpris">9s 77c</td><td class="num kdc" data-label="Summa">5g 66s 66c</td></tr><tr class=""><td class="pn">09</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=4291" target="_blank" rel="noopener">Silken Thread</a></div><div class="sub">Item #4291</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">100</td><td class="num" data-label="Styckpris">4s 49c</td><td class="num kdc" data-label="Summa">4g 49s</td></tr><tr class=""><td class="pn">10</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=15408" target="_blank" rel="noopener">Heavy Scorpid Scale</a></div><div class="sub">Item #15408</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">12</td><td class="num" data-label="Styckpris">9s 75c</td><td class="num kdc" data-label="Summa">1g 17s</td></tr><tr class=""><td class="pn">11</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=8171" target="_blank" rel="noopener">Rugged Hide</a></div><div class="sub">Item #8171</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">15</td><td class="num" data-label="Styckpris">5s</td><td class="num kdc" data-label="Summa">75s</td></tr></tbody></table></div>
+</section>
+
+<section id="del4-cheese-doodle">
+  <div class="sh"><div class="k">// DEL 4</div><h2>Bästa affärer <em>just nu</em></h2></div>
+  <p class="src">Kända recept där beräknat AH-pris efter 5 % avgift överstiger materialkostnaden på Horde-hus #114. Kontrollera alltid utbud och efterfrågan — utlagda priser är inte genomförda försäljningar.</p>
+  <div class="dtwrap"><table class="dt"><thead><tr><th scope="col">#</th><th scope="col" class="l">Recept &amp; utbud</th><th scope="col">Yrke</th><th scope="col">Material</th><th scope="col">AH × 0,95</th><th scope="col">Vinst / st</th></tr></thead><tbody><tr class="p1"><td class="pn">01</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=6705" target="_blank" rel="noopener">Murloc Scale Bracers</a></div><div class="sub">16× Thick Murloc Scale, 1× Cured Heavy Hide, 14× Heavy Leather, 1× Silken Thread · 22 aukt. / 22 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">1g 28s 67c</td><td class="num" data-label="AH ×0,95">1g 76s 80c</td><td class="num up" data-label="Vinst">+48s 13c <i class="d up">+37,4 %</i></td></tr><tr class="p2"><td class="pn">02</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=6704" target="_blank" rel="noopener">Thick Murloc Armor</a></div><div class="sub">12× Thick Murloc Scale, 1× Cured Heavy Hide, 10× Heavy Leather, 3× Fine Thread · 34 aukt. / 34 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">97s 60c</td><td class="num" data-label="AH ×0,95">1g 38s 22c</td><td class="num up" data-label="Vinst">+40s 62c <i class="d up">+41,6 %</i></td></tr><tr class="p3"><td class="pn">03</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=2153" target="_blank" rel="noopener">Handstitched Leather Pants</a></div><div class="sub">4× Light Leather, 1× Coarse Thread · 102 aukt. / 102 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">2s</td><td class="num" data-label="AH ×0,95">42s 27c</td><td class="num up" data-label="Vinst">+40s 27c <i class="d up">+2013,5 %</i></td></tr><tr class=""><td class="pn">04</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=7954" target="_blank" rel="noopener">Deviate Scale Gloves</a></div><div class="sub">2× Perfect Deviate Scale, 6× Deviate Scale, 2× Fine Thread · 36 aukt. / 36 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">36s 22c</td><td class="num" data-label="AH ×0,95">57s</td><td class="num up" data-label="Vinst">+20s 78c <i class="d up">+57,4 %</i></td></tr><tr class=""><td class="pn">05</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=7955" target="_blank" rel="noopener">Deviate Scale Belt</a></div><div class="sub">10× Perfect Deviate Scale, 10× Deviate Scale, 2× Fine Thread · 28 aukt. / 28 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">1g 58s 94c</td><td class="num" data-label="AH ×0,95">1g 73s 85c</td><td class="num up" data-label="Vinst">+14s 91c <i class="d up">+9,4 %</i></td></tr><tr class=""><td class="pn">06</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=7953" target="_blank" rel="noopener">Deviate Scale Cloak</a></div><div class="sub">8× Deviate Scale, 1× Cured Light Hide, 1× Fine Thread · 14 aukt. / 14 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">8s 31c</td><td class="num" data-label="AH ×0,95">22s 80c</td><td class="num up" data-label="Vinst">+14s 49c <i class="d up">+174,4 %</i></td></tr><tr class=""><td class="pn">07</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=10518" target="_blank" rel="noopener">Turtle Scale Bracers</a></div><div class="sub">8× Thick Leather, 12× Turtle Scale, 1× Heavy Silken Thread · 18 aukt. / 18 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">1g 12s 90c</td><td class="num" data-label="AH ×0,95">1g 23s 98c</td><td class="num up" data-label="Vinst">+11s 8c <i class="d up">+9,8 %</i></td></tr><tr class=""><td class="pn">08</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=1255124" target="_blank" rel="noopener">Mystic Medium Armor Kit</a></div><div class="sub">1× Medium Armor Kit, 2× Strange Dust, 2× Minor Mana Potion · 71 aukt. / 921 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">11s 26c</td><td class="num" data-label="AH ×0,95">21s 99c</td><td class="num up" data-label="Vinst">+10s 73c <i class="d up">+95,3 %</i></td></tr><tr class=""><td class="pn">09</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=7133" target="_blank" rel="noopener">Fine Leather Pants</a></div><div class="sub">8× Medium Leather, 1× Bolt of Woolen Cloth, 1× Fine Thread · 32 aukt. / 32 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">15s 18c</td><td class="num" data-label="AH ×0,95">23s 74c</td><td class="num up" data-label="Vinst">+8s 56c <i class="d up">+56,4 %</i></td></tr><tr class=""><td class="pn">10</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=10507/nightscape-headband" target="_blank" rel="noopener">Nightscape Headband</a></div><div class="sub">5× Thick Leather, 2× Silken Thread · 305 aukt. / 305 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">33s 73c</td><td class="num" data-label="AH ×0,95">38s 48c</td><td class="num up" data-label="Vinst">+4s 75c <i class="d up">+14,1 %</i></td></tr><tr class=""><td class="pn">11</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=3762" target="_blank" rel="noopener">Hillman&#x27;s Leather Vest</a></div><div class="sub">1× Fine Leather Tunic, 2× Cured Light Hide, 2× Coarse Thread · 43 aukt. / 43 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">10s 61c</td><td class="num" data-label="AH ×0,95">15s 19c</td><td class="num up" data-label="Vinst">+4s 58c <i class="d up">+43,2 %</i></td></tr><tr class=""><td class="pn">12</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=10511" target="_blank" rel="noopener">Turtle Scale Breastplate</a></div><div class="sub">6× Thick Leather, 12× Turtle Scale, 1× Heavy Silken Thread · 86 aukt. / 86 st</div></td><td class="rkc"><span class="status on">Leatherworking</span></td><td class="num" data-label="Material">1g 3s</td><td class="num" data-label="AH ×0,95">1g 7s 30c</td><td class="num up" data-label="Vinst">+4s 30c <i class="d up">+4,2 %</i></td></tr></tbody></table></div>
+</section>
+
+<section id="del5-cheese-doodle">
+  <div class="sh"><div class="k">// DEL 5</div><h2>Cooking &amp; <em>First Aid</em></h2></div>
+  <p class="src">Samma generiska planeringsmotor körs på alla karaktärens tillverkningsyrken.</p>
+  
+  <div class="subh alt"><h3>Cooking</h3><span class="bc">150/150 → 225 · netto 1g 9s 80c</span></div>
+  <p class="src">Taket är nått — lås upp nästa rang först. Material 1g 27s 30c · återvinning 1g 81s 60c · träning/bok 1g 64s 10c.</p>
+  <div class="crow"><div class="cl">RANG-UPPGRADERING VID 150 → 225 · EXPERT · Level OK</div><div class="cw">Köp boken Expert Cookbook (1 guld) av Wulan i Shadowprey Village, Desolace (26.2, 69.8) — finns även på AH</div><div class="sub">Kräver skill 125 och level 1 · Kostnad 1g 0s · <a class="rl" href="https://www.wowhead.com/forever/guide/professions/cooking/overview-leveling" target="_blank" rel="noopener">Wowhead Forever ↗</a></div></div>
+  <div class="dtwrap"><table class="dt"><thead><tr><th scope="col">#</th><th scope="col" class="l">Recept &amp; intervall</th><th scope="col">Status</th><th scope="col">Antal</th><th scope="col">Nettokostnad</th><th scope="col">Sälj</th></tr></thead><tbody><tr class="p1"><td class="pn">01</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=3398/hot-lion-chops" target="_blank" rel="noopener">Hot Lion Chops</a></div><div class="sub"><b>150→201</b> · <span class="clr c-ora">Orange</span> <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 175 / grön 195 / grå 215</div><div class="sub">67× Lion Meat, 67× Hot Spices</div><div class="sub">Känd av Cheese Doodle</div></td><td class="rkc"><span class="status on">Känd</span></td><td class="num" data-label="Antal">67×</td><td class="num up" data-label="Netto">−33s 50c</td><td class="num kdc" data-label="Sälj">AH (1g 43s 38c)</td></tr><tr class="p2"><td class="pn">02</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=7828/rockscale-cod" target="_blank" rel="noopener">Rockscale Cod</a></div><div class="sub"><b>201→221</b> · <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 190 / grön 210 / grå 230</div><div class="sub">46× Raw Rockscale Cod</div><div class="sub">Recipe: Rockscale Cod — fiskehandlare (t.ex. Booty Bay / Desolace) eller AH · inlärning 22s</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">46×</td><td class="num up" data-label="Netto">−1s 92c</td><td class="num kdc" data-label="Sälj">AH (26s 22c)</td></tr><tr class="p3"><td class="pn">03</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=21175/spider-sausage" target="_blank" rel="noopener">Spider Sausage</a></div><div class="sub"><b>221→225</b> · <span class="clr c-ora">Orange</span> · gul 240 / grön 260 / grå 280</div><div class="sub">8× White Spider Meat</div><div class="sub">Aska Mistrunner (Thunder Bluff) / Cook Torka (Durotar) / Cooking-tränare · inlärning 42s 10c</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">4×</td><td class="num " data-label="Netto">45s 22c</td><td class="num kdc" data-label="Sälj">Vendor (12s)</td></tr></tbody></table></div>
+  <details class="fk"><summary>INKÖPSLISTA FÖR COOKING</summary>
+    <div class="dtwrap"><table class="dt"><thead><tr><th scope="col">#</th><th scope="col" class="l">Material</th><th scope="col">Köp på</th><th scope="col">Antal</th><th scope="col">Styckpris</th><th scope="col">Summa</th></tr></thead><tbody><tr class="p1"><td class="pn">01</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=3731" target="_blank" rel="noopener">Lion Meat</a></div><div class="sub">Item #3731</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">67</td><td class="num" data-label="Styckpris">1s 24c</td><td class="num kdc" data-label="Summa">83s 8c</td></tr><tr class="p2"><td class="pn">02</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=2692" target="_blank" rel="noopener">Hot Spices</a></div><div class="sub">Item #2692</div></td><td class="rkc"><span class="status on">Vendor</span></td><td class="num" data-label="Antal">67</td><td class="num" data-label="Styckpris">40c</td><td class="num kdc" data-label="Summa">26s 80c</td></tr><tr class="p3"><td class="pn">03</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=12205" target="_blank" rel="noopener">White Spider Meat</a></div><div class="sub">Item #12205</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">8</td><td class="num" data-label="Styckpris">1s 89c</td><td class="num kdc" data-label="Summa">15s 12c</td></tr><tr class=""><td class="pn">04</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=6362" target="_blank" rel="noopener">Raw Rockscale Cod</a></div><div class="sub">Item #6362</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">46</td><td class="num" data-label="Styckpris">5c</td><td class="num kdc" data-label="Summa">2s 30c</td></tr></tbody></table></div>
+  </details>
+  <div class="subh alt"><h3>First Aid</h3><span class="bc">142/150 → 225 · netto 2g 19s 86c</span></div>
+  <p class="src">Nu på 142/150. Material 4g 75s 48c · återvinning 4g 30s 25c · träning/bok 1g 74s 63c.</p>
+  <div class="crow"><div class="cl">RANG-UPPGRADERING VID 150 → 225 · EXPERT · Level OK</div><div class="cw">Köp boken Expert First Aid - Under Wraps (1 guld) av Balai Lok&#x27;Wein i Brackenwall Village, Dustwallow Marsh (36.4, 30.4) — finns även på AH</div><div class="sub">Kräver skill 125 och level 1 · Kostnad 1g 0s · <a class="rl" href="https://www.wowhead.com/forever/guide/professions/first-aid/overview" target="_blank" rel="noopener">Wowhead Forever ↗</a></div></div>
+  <div class="dtwrap"><table class="dt"><thead><tr><th scope="col">#</th><th scope="col" class="l">Recept &amp; intervall</th><th scope="col">Status</th><th scope="col">Antal</th><th scope="col">Nettokostnad</th><th scope="col">Sälj</th></tr></thead><tbody><tr class="p1"><td class="pn">01</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=1244433" target="_blank" rel="noopener">Healing Potion</a><sup class="mk" title="Wago-reserv, se Om siffrorna">*</sup></div><div class="sub"><b>142→166</b> · <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 135 / grön 155 / grå 175</div><div class="sub">51× Leaded Vial, 51× Hot Spices, 51× Bruiseweed</div><div class="sub">Känt recept</div></td><td class="rkc"><span class="status on">Känd</span></td><td class="num" data-label="Antal">51×</td><td class="num " data-label="Netto">41s 31c</td><td class="num kdc" data-label="Sälj">Vendor (38s 25c)</td></tr><tr class="p2"><td class="pn">02</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=7928/silk-bandage" target="_blank" rel="noopener">Silk Bandage</a></div><div class="sub"><b>166→196</b> · <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 150 / grön 180 / grå 210</div><div class="sub">68× Silk Cloth</div><div class="sub">Arnok (Orgrimmar) / First Aid-tränare (kräver Expert First Aid) · inlärning 52s 63c</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">68×</td><td class="num " data-label="Netto">53s 99c</td><td class="num kdc" data-label="Sälj">Vendor (1g 36s)</td></tr><tr class="p3"><td class="pn">03</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/spell=7929/heavy-silk-bandage" target="_blank" rel="noopener">Heavy Silk Bandage</a></div><div class="sub"><b>196→225</b> · <span class="clr c-yel">Gul</span> <span class="clr c-grn">Grön</span> · gul 180 / grön 210 / grå 240</div><div class="sub">128× Silk Cloth</div><div class="sub">Manual: Heavy Silk Bandage — Balai Lok&#x27;Wein (Brackenwall Village, Dustwallow Marsh) eller AH · inlärning 22s</div></td><td class="rkc"><span class="badge">LÄR DIG FÖRST</span></td><td class="num" data-label="Antal">64×</td><td class="num " data-label="Netto">24s 56c</td><td class="num kdc" data-label="Sälj">Vendor (2g 56s)</td></tr></tbody></table></div>
+  <details class="fk"><summary>INKÖPSLISTA FÖR FIRST AID</summary>
+    <div class="dtwrap"><table class="dt"><thead><tr><th scope="col">#</th><th scope="col" class="l">Material</th><th scope="col">Köp på</th><th scope="col">Antal</th><th scope="col">Styckpris</th><th scope="col">Summa</th></tr></thead><tbody><tr class="p1"><td class="pn">01</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=4306" target="_blank" rel="noopener">Silk Cloth</a></div><div class="sub">Item #4306</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">196</td><td class="num" data-label="Styckpris">2s 2c</td><td class="num kdc" data-label="Summa">3g 95s 92c</td></tr><tr class="p2"><td class="pn">02</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=3372" target="_blank" rel="noopener">Leaded Vial</a></div><div class="sub">Item #3372</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">51</td><td class="num" data-label="Styckpris">59c</td><td class="num kdc" data-label="Summa">30s 9c</td></tr><tr class="p3"><td class="pn">03</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=2453" target="_blank" rel="noopener">Bruiseweed</a></div><div class="sub">Item #2453</div></td><td class="rkc"><span class="status">AH</span></td><td class="num" data-label="Antal">51</td><td class="num" data-label="Styckpris">57c</td><td class="num kdc" data-label="Summa">29s 7c</td></tr><tr class=""><td class="pn">04</td><td class="cn"><div class="nm"><a class="rl" href="https://www.wowhead.com/forever/item=2692" target="_blank" rel="noopener">Hot Spices</a></div><div class="sub">Item #2692</div></td><td class="rkc"><span class="status on">Vendor</span></td><td class="num" data-label="Antal">51</td><td class="num" data-label="Styckpris">40c</td><td class="num kdc" data-label="Summa">20s 40c</td></tr></tbody></table></div>
+  </details>
+</section>
+</div></div>
+
+<details class="om">
+  <summary><span>Om siffrorna</span><span class="omh"><span class="omc">visa</span><span class="omo">dölj</span></span></summary>
+  <div class="omb">
+    <p><b>Källor:</b> Karaktärsdata, kända recept, material och vendorpriser kommer från Blizzards Battle.net-API (<code>profile-forever-eu</code>, <code>static-forever-eu</code>). Auktionspriser hämtas från Horde Normal-auktionshus #114 (<code>dynamic-forever-eu</code>, uppdaterat 30 december 2026 kl. 15:15 (Europe/Stockholm)). Receptens färggränser, lärkrav, träningskostnader och källor kommer i första hand från <a class="rl" href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead Forever</a>, med <a class="rl" href="https://wago.tools/db2/SkillLineAbility/csv?build=1.60.1.71619" target="_blank" rel="noopener">Wago Tools</a> (build 1.60.1.71619) för id-koppling och reserv för gul/grå gräns (*).</p>
+    <p><b>Prismodell (robust lågt pris):</b> I stället för lägsta enstaka auktion använder planeraren den viktade medianen av de billigaste 15 % av utlagda enheter per föremål. Återvinning per hantverk är <code>max(vendorpris, AH-pris × 0,95)</code> efter Hordes 5 % avgift (BoP-föremål räknas alltid mot vendorpris). Observera att AH-priser visar aktuella utlagda auktioner, inte genomförda försäljningar.</p>
+    <p><b>Skill-up-formel:</b> Standardformel för Classic/Forever — orange (&lt; gul): 100 % chans; gul/grön (gul ≤ skill &lt; grå): <code>(grå − skill) / (grå − gul)</code>; grå: 0 %. Förväntat antal hantverk per poäng är <code>1 / chans</code>.</p>
+    <p><b>Saknade värden &amp; begränsningar:</b> API:t visar inte vad karaktären redan har i väskor eller bank. Saknade data visas som <b>—</b> och hittas aldrig på. Recept som kräver rykte karaktären saknar (t.ex. Timbermaw Hold eller Cenarion Circle) utesluts ur rutten. AH-data äldre än 26 timmar märks som <b>INAKTUELL</b>.</p>
+  </div>
+</details>
+
+<footer>
+  <p><b>Pysselhjälpen 3000</b> v1.0 · Byggd 30 december 2026 kl. 15:56 (Europe/Stockholm)</p>
+  <p>Källa: Battle.net API (WoW Forever EU), Wowhead Forever, Wago Tools (1.60.1.71619) · Auktionshus #114 (Horde Normal)</p>
+</footer>
+</div>
+<script>
+(function(){
+  var cfg = {"ahUrl": "", "charsUrl": "", "header": "X-Pysselhjalpen-Key", "lsKey": "pysselhjalpen_access_key", "ahIso": "2026-12-30T15:15:57+01:00", "staleHours": 26};
+  if (cfg.ahIso) {
+    var ageH = (Date.now() - Date.parse(cfg.ahIso)) / 3600000;
+    var el = document.getElementById("ah-stale-flag");
+    if (el && ageH > cfg.staleHours) { el.textContent = "INAKTUELL (>26 H)"; el.className = "badge stale-badge"; }
+  }
+  var msg = document.getElementById("refresh-msg");
+  function callHook(url, action, btn) {
+    if (!url) return;
+    btn.disabled = true;
+    if (msg) msg.textContent = "Skickar förfrågan (" + action + ")…";
+    var headers = {"Content-Type": "application/json"};
+    try { var k = localStorage.getItem(cfg.lsKey); if (k) headers[cfg.header] = k; } catch (e) {}
+    fetch(url, {method: "POST", headers: headers, body: JSON.stringify({action: action})})
+      .then(function(r){ if (msg) msg.textContent = r.ok ? "Uppdatering startad — ladda om sidan om en liten stund." : "Kunde inte starta (HTTP " + r.status + ")."; })
+      .catch(function(){ if (msg) msg.textContent = "Nätverksfel vid förfrågan."; })
+      .finally(function(){ btn.disabled = false; });
+  }
+  var bAh = document.getElementById("btn-refresh-ah");
+  var bCh = document.getElementById("btn-refresh-chars");
+  var bKey = document.getElementById("btn-key");
+  if (bAh && cfg.ahUrl) bAh.addEventListener("click", function(){ callHook(cfg.ahUrl, "refresh-ah", bAh); });
+  if (bCh && cfg.charsUrl) bCh.addEventListener("click", function(){ callHook(cfg.charsUrl, "refresh-chars", bCh); });
+  if (bKey) bKey.addEventListener("click", function(){
+    var cur = ""; try { cur = localStorage.getItem(cfg.lsKey) || ""; } catch(e) {}
+    var v = prompt("Klistra in valfri åtkomstnyckel (sparas bara i din webbläsare, lämna tomt för att rensa):", cur);
+    if (v === null) return;
+    try { if (v.trim()) localStorage.setItem(cfg.lsKey, v.trim()); else localStorage.removeItem(cfg.lsKey); } catch(e) {}
+    if (msg) msg.textContent = v.trim() ? "Åtkomstnyckel sparad i webbläsaren." : "Åtkomstnyckel rensad.";
+  });
+})();
+</script>
+</body>
+</html>
