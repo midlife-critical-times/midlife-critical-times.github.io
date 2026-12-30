@@ -42,6 +42,9 @@ h1 .y{color:var(--yel)}
 .when b{background:var(--yel);color:var(--bg);padding:0 6px;margin-right:6px}
 .stamps{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font:600 12px/1.5 var(--mono);color:var(--txt2)}
 .stamps span b{color:var(--cyan)}
+.stamps{flex-direction:column;gap:8px}
+.stamps .stamp,.stamps .stamp-source{display:block}
+.stamps .stamp-source b{color:var(--txt2);font-weight:600}
 .actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rbtn{font:800 12px/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--cyan);background:var(--darkpanel);color:var(--cyan);cursor:pointer}
 .rbtn:hover:not(:disabled){background:var(--cyan);color:var(--bg)}
@@ -395,8 +398,10 @@ const whTooltips = {colorLinks: false, iconizeLinks: false, renameLinks: false};
     <h1><span>Pyssel</span><span class="o">hjälpen</span><span class="y">3000</span></h1>
     <div class="when"><b>17:39</b>Europe/Stockholm · Onsdag 30 december 2026</div>
     <div class="stamps">
-      <span><b>Auktionshuset hämtat:</b> 30 dec kl. 17:16 <span id="ah-stale-flag" class=""></span></span>
-      <span><b>Karaktär hämtad:</b> 30 dec kl. 01:37</span>
+      <span class="stamp"><b>Auktionshuset – Hämtat:</b> 30 december 2026 kl. 17:37 (Europe/Stockholm) <span id="ah-stale-flag" class=""></span>
+        <span class="stamp-source"><b>Blizzard uppdaterad:</b> 30 december 2026 kl. 17:16 (Europe/Stockholm)</span></span>
+      <span class="stamp"><b>Karaktär – Hämtat:</b> 30 december 2026 kl. 17:39 (Europe/Stockholm)
+        <span class="stamp-source"><b>Blizzard uppdaterad:</b> 30 december 2026 kl. 01:37 (Europe/Stockholm)</span></span>
     </div>
     <div class="actions">
       <button type="button" class="rbtn" id="btn-refresh-ah">Hämta auktionshuset nu</button>
