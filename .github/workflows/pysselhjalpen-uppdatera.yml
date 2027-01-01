@@ -1,0 +1,110 @@
+name: Pysselhjälpen uppdatera
+run-name: Pysselhjälpen ${{ inputs.action }} ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Vad som ska uppdateras
+        required: true
+        type: choice
+        options:
+          - refresh-ah
+          - refresh-chars
+      request_id:
+        description: Identifierare för begäran
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: pysselhjalpen-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Kontrollera åtgärd och väntetid
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, urllib.request
+          action = os.environ["ACTION"]
+          if action not in ("refresh-ah", "refresh-chars"):
+              raise SystemExit("Ogiltig åtgärd")
+          repo = os.environ["GITHUB_REPOSITORY"]
+          url = f"https://api.github.com/repos/{repo}/actions/workflows/pysselhjalpen-uppdatera.yml/runs?per_page=30"
+          req = urllib.request.Request(url, headers={
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+          })
+          with urllib.request.urlopen(req, timeout=20) as r:
+              runs = json.load(r)["workflow_runs"]
+          now = dt.datetime.now(dt.timezone.utc)
+          for run in runs:
+              if str(run["id"]) == os.environ["GITHUB_RUN_ID"]:
+                  continue
+              title = run.get("display_title") or ""
+              if title.split()[:2] != ["Pysselhjälpen", action]:
+                  continue
+              if run.get("conclusion") != "success":
+                  continue
+              updated = dt.datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00"))
+              remaining = 120 - (now - updated).total_seconds()
+              if remaining > 0:
+                  raise SystemExit(f"Väntetid: försök igen om {int(remaining) + 1} sekunder.")
+              break
+          PY
+      - name: Skicka uppdatering och vänta på publicering
+        env:
+          WEBHOOK_SECRET: ${{ secrets.PYSSELHJALPEN_WEBHOOK_SECRET }}
+          ACTION: ${{ inputs.action }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: |
+          set -euo pipefail
+          PAYLOAD=$(jq -nc --arg action "$ACTION" --arg request_id "$REQUEST_ID" --arg run_id "$GITHUB_RUN_ID"             '{action:$action,command:$action,request_id:$request_id,run_id:$run_id,source:"pysselhjalpen-github"}')
+          SENT=$(date +%s)
+          CODE=$(curl --silent --show-error --output /tmp/webhook-response --write-out '%{http_code}'             --max-time 30 --request POST             'https://api2.cursor.sh/automations/webhook/d36e48e6-f5a0-5faf-a7e1-ffa24da14aa6'             --header "Authorization: Bearer $WEBHOOK_SECRET"             --header 'Content-Type: application/json'             --data "$PAYLOAD")
+          echo "Webhook svarade HTTP $CODE"
+          case "$CODE" in 2??) ;; *) exit 1 ;; esac
+          export SENT ACTION
+          python3 - <<'PY'
+          import datetime as dt, json, os, time, urllib.request
+          from html.parser import HTMLParser
+
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.data = {}
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "meta" and a.get("name") == "pyssel-refresh":
+                      self.data = json.loads(a.get("content") or "{}")
+
+          action = os.environ["ACTION"]
+          sent = int(os.environ["SENT"])
+          deadline = time.time() + 12 * 60
+          while time.time() < deadline:
+              time.sleep(15)
+              try:
+                  url = f"https://midlife-critical-times.github.io/pysselhjalpen/?t={int(time.time())}"
+                  req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "Pysselhjalpen-Actions/1.0"})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      p = P()
+                      p.feed(r.read().decode("utf-8"))
+                  ts = p.data.get(action, {}).get("fetched_at")
+                  if ts and dt.datetime.fromisoformat(ts).timestamp() >= sent - 5:
+                      print("Den uppdaterade sidan är publicerad. Data hämtades", ts)
+                      break
+              except Exception as e:
+                  print("Kunde inte läsa sidan:", type(e).__name__)
+          else:
+              raise SystemExit("Begäran skickades, men ingen uppdaterad sida publicerades inom 12 minuter.")
+          PY
